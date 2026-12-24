@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Thirtéèn — Interactive Worlds</title>
+<meta name="description" content="Every interactive page created by Thirtéèn — WebGL scenes, tools, games and experiments, auto-updated from GitHub.">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--ink:#f4f1ff;--mut:#b9b3d9;--card:rgba(255,255,255,.07);--line:rgba(255,255,255,.14);--acc:#a78bfa}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);
+ background:radial-gradient(1100px 600px at 85% -10%,#4c1d95 0,transparent 55%),
+ radial-gradient(900px 560px at -10% 25%,#0e7490 0,transparent 52%),
+ radial-gradient(800px 700px at 55% 115%,#9d174d 0,transparent 55%),#0b0716;
+ min-height:100vh;overflow-x:hidden}
+#stars{position:fixed;inset:0;z-index:0;pointer-events:none}
+.blob{position:fixed;border-radius:50%;filter:blur(70px);opacity:.5;z-index:0;pointer-events:none;animation:drift 16s ease-in-out infinite alternate}
+.b1{width:340px;height:340px;background:#7c3aed;top:-90px;right:-70px}
+.b2{width:280px;height:280px;background:#0891b2;bottom:8%;left:-110px;animation-delay:-6s}
+.b3{width:220px;height:220px;background:#db2777;top:46%;right:-90px;animation-delay:-11s}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(-46px,38px) scale(1.14)}}
+main{position:relative;z-index:1;width:min(1120px,94vw);margin:0 auto;padding:0 0 56px}
+nav{display:flex;align-items:center;justify-content:space-between;padding:18px 2px}
+.logo{display:flex;gap:10px;align-items:center;font-weight:800;letter-spacing:.4px}
+.logo .dot{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-size:19px;
+ background:linear-gradient(135deg,#a78bfa,#ec4899);box-shadow:0 8px 24px rgba(167,139,250,.45)}
+nav a{color:var(--ink);text-decoration:none;font-weight:700;font-size:14px;padding:9px 15px;border:1px solid var(--line);
+ border-radius:999px;background:rgba(255,255,255,.06);backdrop-filter:blur(10px)}
+.hero{text-align:center;padding:34px 6px 10px}
+.kicker{display:inline-block;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.06);
+ color:var(--mut);font-size:12.5px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase}
+h1{margin:16px 0 8px;font-size:clamp(40px,9vw,76px);line-height:1.02;letter-spacing:-1px}
+h1 .grad{background:linear-gradient(92deg,#c4b5fd,#f0abfc 45%,#67e8f9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:0 auto;max-width:620px;color:var(--mut);font-size:clamp(15px,3.6vw,18px);line-height:1.55}
+.stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:26px 0 6px}
+.stat{min-width:104px;padding:13px 16px;border-radius:18px;background:var(--card);border:1px solid var(--line);backdrop-filter:blur(12px)}
+.stat b{display:block;font-size:24px}.stat span{color:var(--mut);font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase}
+.controls{position:sticky;top:10px;z-index:5;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;
+ padding:10px;margin:22px 0 18px;border-radius:22px;background:rgba(16,10,34,.66);border:1px solid var(--line);backdrop-filter:blur(16px)}
+.controls input{flex:1 1 190px;min-width:0;border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--ink);
+ border-radius:999px;padding:11px 16px;font-size:15px;outline:none}
+.controls input::placeholder{color:var(--mut)}
+.chip{border:1px solid var(--line);background:rgba(255,255,255,.07);color:var(--ink);border-radius:999px;
+ padding:10px 15px;font-weight:700;font-size:13.5px;cursor:pointer;transition:.18s}
+.chip.on{background:linear-gradient(135deg,#8b5cf6,#ec4899);border-color:transparent;box-shadow:0 8px 22px rgba(236,72,153,.35)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:16px}
+.card{position:relative;border-radius:24px;padding:20px;background:var(--card);border:1px solid var(--line);
+ backdrop-filter:blur(14px);overflow:hidden;transition:transform .22s,border-color .22s,box-shadow .22s;
+ animation:rise .6s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes rise{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}
+.card::before{content:'';position:absolute;inset:0 0 auto;height:5px;background:var(--g)}
+.card:hover{transform:translateY(-5px);border-color:rgba(255,255,255,.32);box-shadow:0 20px 44px rgba(0,0,0,.42)}
+.icon{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;font-size:29px;background:var(--g);
+ box-shadow:0 12px 26px rgba(0,0,0,.35);margin-bottom:14px}
+.card h2{margin:0 0 6px;font-size:20px;letter-spacing:-.2px;word-break:break-word}
+.card p{margin:0;color:var(--mut);font-size:14px;line-height:1.5;min-height:42px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.tag{font-size:11.5px;font-weight:700;color:#ddd6fe;background:rgba(167,139,250,.16);border:1px solid rgba(167,139,250,.3);
+ padding:4px 9px;border-radius:999px}
+.when{color:var(--mut);font-size:12.5px;line-height:1.65}
+.when b{color:var(--ink)}
+.actions{display:flex;gap:8px;margin-top:16px}
+.open{flex:1;text-align:center;text-decoration:none;color:#fff;font-weight:800;font-size:14.5px;padding:12px;border-radius:14px;
+ background:var(--g);box-shadow:0 10px 24px rgba(0,0,0,.3);transition:.18s}
+.open:active{transform:scale(.97)}
+.repo{display:grid;place-items:center;width:46px;border-radius:14px;border:1px solid var(--line);color:var(--ink);
+ text-decoration:none;font-size:19px;background:rgba(255,255,255,.06)}
+.new{position:absolute;top:16px;right:16px;background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff;
+ font-size:11px;font-weight:900;letter-spacing:.8px;padding:5px 10px;border-radius:999px;box-shadow:0 8px 18px rgba(239,68,68,.4)}
+.state{text-align:center;color:var(--mut);padding:52px 10px;font-size:16px}
+.spin{width:44px;height:44px;margin:0 auto 16px;border-radius:50%;border:4px solid rgba(255,255,255,.15);
+ border-top-color:#c4b5fd;animation:sp 0.9s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+footer{text-align:center;color:var(--mut);padding:38px 10px 6px;font-size:14px;line-height:1.8}
+footer b{color:var(--ink)}
+@media(max-width:560px){.grid{grid-template-columns:1fr 1fr;gap:11px}.card{padding:15px;border-radius:20px}
+ .card h2{font-size:16.5px}.card p{font-size:12.5px;min-height:56px}.icon{width:46px;height:46px;font-size:24px;border-radius:15px}
+ .when{font-size:11px}.open{padding:10px 4px;font-size:13px}.repo{width:38px}.stat{min-width:88px;padding:10px}
+ .hero{padding-top:20px}nav{padding:14px 0}}
+@media(max-width:380px){.grid{grid-template-columns:1fr}}
+</style></head><body>
+<canvas id="stars"></canvas><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<main>
+ <nav><div class="logo"><span class="dot">✦</span> Thirtéèn</div>
+ <a href="https://github.com/paruiparuigautam77" target="_blank" rel="noopener">GitHub ↗</a></nav>
+ <section class="hero">
+  <span class="kicker">Interactive worlds · WebGL · Experiments</span>
+  <h1>Things I built<br><span class="grad">for the web.</span></h1>
+  <p>Every public page I create on GitHub, collected in one place — cozy builders, particle toys,
+     photo tools and tiny universes. New creations appear here automatically.</p>
+  <div class="stats">
+   <div class="stat"><b id="stCount">–</b><span>Live pages</span></div>
+   <div class="stat"><b id="stNew">–</b><span>Latest drop</span></div>
+   <div class="stat"><b>100%</b><span>Handmade</span></div>
+  </div>
+ </section>
+ <div class="controls">
+  <input id="q" type="search" placeholder="🔍 Search creations…" aria-label="Search creations">
+  <button class="chip on" data-sort="new">✨ Newest</button>
+  <button class="chip" data-sort="old">🕰️ Oldest</button>
+  <button class="chip" data-sort="az">A–Z</button>
+ </div>
+ <div id="grid" class="grid"></div>
+ <div id="state" class="state"><div class="spin"></div>Loading creations from GitHub…</div>
+ <footer>Auto-updated from GitHub · timestamps in IST<br>
+ Made with ❤️ by <b>Thirtéèn</b></footer>
+</main>
+<script>
+const USER='paruiparuigautam77';
+const ICONS={TinyGlade:'🌿',TinyGladeV2:'🌊',Sakura3D:'🌸',SakuraCrossing:'🚂',LanternFalls:'🏮',
+ ParticleHand:'✋',TouchParticles:'✨',ChristmasEve:'🎄',LoveRose143:'🌹',AsciiPixelWeb:'🔠',
+ PassportPhotoStudio:'📸'};
+const GRADS=[['#8b5cf6','#ec4899'],['#06b6d4','#3b82f6'],['#f59e0b','#ef4444'],['#10b981','#84cc16'],
+ ['#ec4899','#f43f5e'],['#6366f1','#a855f7'],['#14b8a6','#06b6d4'],['#f97316','#eab308']];
+const FALLBACK=[['TinyGladeV2','2026-12-24T18:47:33Z'],['TinyGlade','2026-12-24T16:16:07Z'],
+ ['LoveRose143','2026-12-23T11:47:47Z'],['AsciiPixelWeb','2026-12-23T11:03:01Z'],
+ ['ParticleHand','2026-12-23T10:23:58Z'],['PassportPhotoStudio','2026-12-23T09:28:56Z'],
+ ['LanternFalls','2026-12-23T09:12:15Z'],['Sakura3D','2026-12-23T09:05:02Z'],
+ ['SakuraCrossing','2026-12-23T07:42:56Z'],['ChristmasEve','2026-12-23T07:12:30Z'],
+ ['TouchParticles','2026-12-22T17:42:58Z']]
+ .map(([name,created_at])=>({name,description:'',created_at,updated_at:created_at,has_pages:true}));
+let repos=[],sort='new',query='';
+const grid=document.getElementById('grid'),state=document.getElementById('state');
+const fmt=d=>new Date(d).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',year:'numeric',
+ hour:'numeric',minute:'2-digit',hour12:true}).replace(',',' ·');
+const ago=d=>{const s=(Date.now()-new Date(d))/1e3;
+ if(s<3600)return Math.max(1,s/60|0)+' min ago';if(s<86400)return (s/3600|0)+' hrs ago';
+ if(s<86400*30){const d=s/86400|0;return d+(d===1?' day ago':' days ago')}return (s/2592000|0)+' months ago'};
+const pretty=n=>n.replace(/([a-z])([A-Z])/g,'$1 $2').replace(/V2$/,' V2').replace(/3D/,' 3D');
+function hash(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h}
+function render(){
+ let list=repos.filter(r=>(r.name+' '+(r.description||'')).toLowerCase().includes(query));
+ list.sort((a,b)=>sort==='az'?a.name.localeCompare(b.name):
+  sort==='old'?new Date(a.created_at)-new Date(b.created_at):new Date(b.created_at)-new Date(a.created_at));
+ grid.innerHTML=list.map((r,i)=>{const g=GRADS[hash(r.name)%GRADS.length];
+  const isNew=Date.now()-new Date(r.created_at)<7*864e5;
+  return `<article class="card" style="--g:linear-gradient(135deg,${g[0]},${g[1]});animation-delay:${Math.min(i*55,550)}ms">
+   ${isNew?'<span class="new">NEW</span>':''}
+   <div class="icon">${ICONS[r.name]||'🪐'}</div>
+   <h2>${pretty(r.name)}</h2>
+   <p>${(r.description||'An interactive experiment — tap open and play.').slice(0,110)}</p>
+   <div class="meta"><span class="tag">● Live</span><span class="tag">${ago(r.created_at)}</span></div>
+   <div class="when">🗓️ Created <b>${fmt(r.created_at)} IST</b><br>🔄 Updated ${fmt(r.updated_at)} IST</div>
+   <div class="actions">
+    <a class="open" href="https://${USER}.github.io/${r.name}/" target="_blank" rel="noopener">Open live ↗</a>
+    <a class="repo" title="Source on GitHub" href="https://github.com/${USER}/${r.name}" target="_blank" rel="noopener">⌥</a>
+   </div></article>`}).join('');
+ state.style.display=list.length?'none':'block';
+ if(!list.length)state.textContent='No creations match that search.';
+}
+async function load(){
+ try{
+  const res=await fetch(`https://api.github.com/users/${USER}/repos?per_page=100&sort=created&direction=desc`);
+  if(!res.ok)throw new Error(res.status);
+  const all=await res.json();
+  repos=all.filter(r=>r.has_pages&&!r.fork&&r.name!==USER+'.github.io');
+  if(!repos.length)repos=FALLBACK;
+ }catch(e){repos=FALLBACK}
+ document.getElementById('stCount').textContent=repos.length;
+ const latest=[...repos].sort((a,b)=>new Date(b.created_at)-new Date(a.created_at))[0];
+ document.getElementById('stNew').textContent=latest?ago(latest.created_at):'–';
+ render();
+}
+document.getElementById('q').addEventListener('input',e=>{query=e.target.value.toLowerCase();render()});
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{
+ document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');sort=c.dataset.sort;render()});
+load();
+// starfield + touch sparkles
+const cv=document.getElementById('stars'),cx=cv.getContext('2d');let W,H,stars=[],sparks=[];
+function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;
+ stars=Array.from({length:Math.min(170,W/6)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.5+.3,p:Math.random()*6.28}))}
+size();addEventListener('resize',size);
+addEventListener('pointermove',e=>{if(sparks.length<70)sparks.push({x:e.clientX,y:e.clientY,vx:(Math.random()-.5)*1.4,vy:-Math.random()*1.4-.3,l:1})});
+(function loop(t){requestAnimationFrame(loop);cx.clearRect(0,0,W,H);
+ for(const s of stars){cx.globalAlpha=.35+.55*Math.abs(Math.sin(t*.0006+s.p));
+  cx.fillStyle='#e9e4ff';cx.beginPath();cx.arc(s.x,s.y,s.r,0,7);cx.fill()}
+ cx.globalAlpha=1;
+ sparks=sparks.filter(p=>p.l>0);
+ for(const p of sparks){p.x+=p.vx;p.y+=p.vy;p.l-=.022;cx.globalAlpha=p.l;
+  cx.fillStyle='#f0abfc';cx.beginPath();cx.arc(p.x,p.y,2.1*p.l,0,7);cx.fill()}
+ cx.globalAlpha=1})(0);
+</script></body></html>
